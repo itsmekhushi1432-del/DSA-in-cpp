@@ -1,0 +1,27 @@
+/*A Stack is a linear data structure that follows the LIFO (Last In, First Out) 
+principle.
+LIFO (Last In, First Out):
+The element inserted last is removed first.
+
+A Stack is a linear data structure in which insertion and deletion take place
+from the same end called the TOP
+
+Operations on Stack
+There are only five basic operations.
+1. Push
+Insert an element.
+2. Pop
+Remove the top element.
+3. Peek (Top)
+Return the top element without removing it.
+4. isEmpty()
+Checks whether the stack has no elements.
+5. isFull()
+Used only in array implementation.
+Checks whether the stack is full.
+
+----->Types of Stack Implementation
+There are two ways to implement a stack.
+1. Using Array
+2. Using Linked List
+*/
