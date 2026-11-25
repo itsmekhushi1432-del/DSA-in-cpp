@@ -30,7 +30,7 @@ using namespace std;
 
 class Stack{
 
-    int* arr;//to store stack element at runtime{that's why we are using dynmain memory alloaction}
+    int* stack;//to store stack element at runtime{that's why we are using dynmain memory alloaction}
     int top;//store index of current top element
     int size;//maximum capacity of stack
 
@@ -38,7 +38,7 @@ class Stack{
         //constructor to initialize everything
         Stack(int s){
             size = s;
-            arr = new int[size];//dynamic memory
+            stack = new int[size];//dynamic memory
             top = -1;
         }
         //insertion in stack
@@ -51,7 +51,7 @@ class Stack{
                 return;
             }
             top++;
-            arr[top] = value;
+            stack[top] = value;
             
         }
 
@@ -66,8 +66,51 @@ class Stack{
             //element printing
             for (int i = top; i >= 0; i--)
             {
-                cout<<arr[i]<<" ";
+                cout<<stack[i]<<" ";
             }
+            cout<<endl;
+        }
+
+        //remove element
+        int pop(){
+
+            //check whether stack is empty or not
+            if (top == -1)
+            {
+                cout<<"Stack Underflow!...";
+                return 0;
+            }
+            int removedElement = stack[top]; //"We are storing the value present at the current top index before removing it."
+            top--;
+
+            return removedElement;  
+        }
+
+        //return top element without removing
+        int peek(){
+            if (top == -1)
+            {
+                cout<<"Stack is empty..";
+                return -1;
+            }
+
+            return stack[top];
+            
+        }
+
+        //to check whether the stack is empty or not
+        bool isEmpty(){
+            return top == -1;
+        }
+
+        //to check whether the stack is full or not'
+        bool isFull(){
+            return top == size-1;
+        }
+
+        //destructor
+        ~Stack(){
+            delete[] stack;
         }
 };
 
@@ -89,5 +132,24 @@ int main(){
     //print inserted elements
     st.display();
     
+    //removed element
+    cout<<"Removed element: "<<st.pop()<<endl;
+
+    cout<<"Pop Operation: "<<endl;
+
+    //again display the stack
+    st.display();
+
+    //look into top element
+    cout<<"Peek Operation: "<<st.peek()<<endl;
+
+    cout<<boolalpha;
+    //isEmpty operations
+    cout<<"isEmpty Operation: "<<st.isEmpty()<<endl;
+
+    //isFull operations
+    cout<<"isFull Operation: "<<st.isFull()<<endl;
+
+
     return 0;
 }
