@@ -45,7 +45,7 @@ class Stack{
         void push(int value){
         
             //check if stack is full or not{overflow condition}
-            if (top == size-1)
+            if (isFull())
             {
                 cout<<"Stack Overflow!...";
                 return;
@@ -58,7 +58,7 @@ class Stack{
         //display
         void display(){
             //if no element is inserted till now
-            if (top == -1)
+            if (isEmpty())
             {
                 cout<<"Stack empty...";
                 return;
@@ -143,7 +143,9 @@ int main(){
     //look into top element
     cout<<"Peek Operation: "<<st.peek()<<endl;
 
+    //to get true or false use boolalpha
     cout<<boolalpha;
+
     //isEmpty operations
     cout<<"isEmpty Operation: "<<st.isEmpty()<<endl;
 
