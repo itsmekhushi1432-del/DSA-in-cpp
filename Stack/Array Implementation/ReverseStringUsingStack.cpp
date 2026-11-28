@@ -1,67 +1,74 @@
-/*Reverse a String Using Stack (Array Implementation)*/
+/* Reverse a String Using Stack (Array Implementation) */
 
 #include<iostream>
-
+#include<string>
 using namespace std;
 
 class Stack{
     int top;
-    public:
-        char* arr;
-        int size;
+    char *arr;
+    int size;
 
-        Stack(int s){
-            size = s;
-            arr = new char[size];
-            top = -1;
+public:
+    Stack(int s){
+        size = s;
+        arr = new char[size];
+        top = -1;
+    }
+
+    // Push character into stack
+    void push(char ch){
+        if(top == size - 1){
+            cout << "Stack Overflow!" << endl;
+            return;
         }
+        arr[++top] = ch;
+    }
 
-        //input string
-        void input(){
-            for (int i = 0; i < size; i++)
-            {
-                cin>>arr[i];
-            }
-            
+    // Pop character from stack
+    char pop(){
+        if(top == -1){
+            cout << "Stack Underflow!" << endl;
+            return '\0';
         }
+        return arr[top--];
+    }
 
-        //reverse string
-        void reverse(){
-            for (int i = size; i >= 0; i--)
-            {
-                cout<<arr[i];
-            }
-            cout<<endl;
-            
-        }
+    // Check stack is empty or not
+    bool isEmpty(){
+        return top == -1;
+    }
 
-        ///display
-        void display(){
-            for (int i = 0; i < size; i++)
-            {
-                cout<<arr[i];
-            }
-            
-        }
-
-
-
+    // Destructor
+    ~Stack(){
+        delete[] arr;
+    }
 };
+
 int main(){
-    int n;
-    cout<<"Enter string size: ";
-    cin>>n;
 
-    Stack st(n);
-    st.input();
+    string str;
 
-    cout<<"Original String: ";
-    st.display();
-    cout<<endl;
+    cout << "Enter a String: ";
+    cin >> str;
 
-    cout<<"Reversed String: ";
-    st.reverse();
-    //st.display();
+    Stack st(str.length()); //for size of stack elements
+
+    // Push each character into stack
+    for(int i = 0; i < str.length(); i++){
+        st.push(str[i]);
+    }
+
+    cout << "Original String: " << str << endl;
+
+    cout << "Reversed String: ";
+
+    // Pop all characters
+    while(!st.isEmpty()){
+        cout << st.pop();
+    }
+
+    cout << endl;
 
     return 0;
 }
