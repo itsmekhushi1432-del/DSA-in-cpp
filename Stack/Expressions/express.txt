@@ -1,0 +1,36 @@
+/*An expression is simply a combination of:
+- Operands
+- Operators
+
+Operand---> Anything on which an operation is performed.
+Operator---> The symbol that performs the operation.
+
+Three Types of Expressions
+1. Infix Expression
+This is the expression we normally write.
+
+Example:
+A + B
+The operator is between two operands.
+
+2. Prefix Expression
+The operator comes before the operands.
+
+Example:
++AB
+
+3. Postfix Expression
+Here the operator comes after the operands.
+
+Example:
+AB+
+
+Operator Precedence
+Operator	Priority
+^	        Highest
+*, /, %	    Medium
++, -        Lowest
+
+
+
+*/
